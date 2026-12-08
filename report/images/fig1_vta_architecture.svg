@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-label="VTA architecture: fetch, load, compute and store modules with command and dependency queues" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="760" height="440" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<text x="24" y="30" fill="#111827" text-anchor="start" font-size="15" font-weight="600">Fetch hands out the work; tiles flow DRAM, load, compute, store</text>
+<rect x="24" y="52" width="712" height="40" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.25"/>
+<text x="380" y="76" fill="#111827" text-anchor="middle">DRAM (off-chip): instructions, input and weight data, results</text>
+<rect x="270" y="124" width="220" height="56" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+<text x="380" y="148" fill="#111827" text-anchor="middle" font-weight="600">Fetch</text>
+<text x="380" y="164" fill="#4b5563" text-anchor="middle" font-size="11.5">reads the instruction stream</text>
+<rect x="24" y="260" width="192" height="88" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+<text x="120" y="284" fill="#111827" text-anchor="middle" font-weight="600">Load</text>
+<text x="120" y="300" fill="#111827" text-anchor="middle" font-size="11.5">Copies input and weight</text>
+<text x="120" y="316" fill="#111827" text-anchor="middle" font-size="11.5">tiles from DRAM into</text>
+<text x="120" y="332" fill="#111827" text-anchor="middle" font-size="11.5">on-chip buffers</text>
+<rect x="272" y="260" width="216" height="88" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2"/>
+<text x="380" y="284" fill="#111827" text-anchor="middle" font-weight="600">Compute</text>
+<text x="380" y="300" fill="#111827" text-anchor="middle" font-size="11.5">GEMM core: 16x16 int8 tile</text>
+<text x="380" y="316" fill="#111827" text-anchor="middle" font-size="11.5">ALU: bias, ReLU, requantize</text>
+<text x="380" y="332" fill="#111827" text-anchor="middle" font-size="11.5">int32 accumulators stay here</text>
+<rect x="544" y="260" width="192" height="88" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+<text x="640" y="284" fill="#111827" text-anchor="middle" font-weight="600">Store</text>
+<text x="640" y="300" fill="#111827" text-anchor="middle" font-size="11.5">Writes finished int8</text>
+<text x="640" y="316" fill="#111827" text-anchor="middle" font-size="11.5">results from the output</text>
+<text x="640" y="332" fill="#111827" text-anchor="middle" font-size="11.5">buffer back to DRAM</text>
+<g fill="none" stroke="#6b7280" stroke-width="1.25">
+<path d="M380 92V124" marker-end="url(#a)"/>
+<path d="M40 92V260" marker-end="url(#a)"/>
+<path d="M216 304H272" marker-end="url(#a)"/>
+<path d="M488 304H544" marker-end="url(#a)"/>
+<path d="M720 260V92" marker-end="url(#a)"/>
+</g>
+<g fill="none" stroke="#6b7280" stroke-width="1.25">
+<path d="M380 180V260" marker-end="url(#a)"/>
+<path d="M330 180V220H120V260" marker-end="url(#a)"/>
+<path d="M430 180V220H640V260" marker-end="url(#a)"/>
+</g>
+<g fill="none" stroke="#6b7280" stroke-width="1.25" stroke-dasharray="4 3">
+<path d="M150 348V372H340V348" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M420 348V372H610V348" marker-end="url(#a)" marker-start="url(#a)"/>
+</g>
+<text x="390" y="112" fill="#4b5563" text-anchor="start" font-size="11.5">instructions</text>
+<text x="50" y="150" fill="#4b5563" text-anchor="start" font-size="11.5">inputs + weights</text>
+<text x="710" y="150" fill="#4b5563" text-anchor="end" font-size="11.5">results</text>
+<text x="372" y="244" fill="#4b5563" text-anchor="end" font-size="11.5">command queues</text>
+<text x="245" y="390" fill="#4b5563" text-anchor="middle" font-size="11.5">load to/from compute</text>
+<text x="515" y="390" fill="#4b5563" text-anchor="middle" font-size="11.5">compute to/from store</text>
+<text x="380" y="416" fill="#4b5563" text-anchor="middle" font-size="11.5">Dashed: dependency queues pass ready tokens, so no module uses a buffer before it is filled</text>
+</svg>

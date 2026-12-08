@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" width="760" height="412" role="img" aria-label="System setup: the laptop compiles and sends work over RPC; the board runs it on VTA" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="760" height="412" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
+<text x="24" y="30" fill="#111827" text-anchor="start" font-size="15" font-weight="600">The laptop compiles; the board runs</text>
+<rect x="24" y="48" width="300" height="320" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.25"/>
+<text x="174" y="74" fill="#111827" text-anchor="middle" font-weight="600">Laptop (Ubuntu host)</text>
+<rect x="436" y="48" width="300" height="320" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.25"/>
+<text x="586" y="74" fill="#111827" text-anchor="middle" font-weight="600">PYNQ-Z2 board</text>
+<rect x="44" y="92" width="260" height="52" rx="6" fill="none" stroke="#6b7280" stroke-width="1"/>
+<text x="174" y="114" fill="#111827" text-anchor="middle" font-weight="600">run_vta_pynq.sh</text>
+<text x="174" y="132" fill="#4b5563" text-anchor="middle" font-size="11.5">runs the setup stages and tests</text>
+<rect x="44" y="160" width="260" height="52" rx="6" fill="none" stroke="#6b7280" stroke-width="1"/>
+<text x="174" y="182" fill="#111827" text-anchor="middle" font-weight="600">TVM v0.8.0 compiler</text>
+<text x="174" y="200" fill="#4b5563" text-anchor="middle" font-size="11.5">import, quantize, pack, build</text>
+<rect x="44" y="228" width="260" height="52" rx="6" fill="none" stroke="#6b7280" stroke-width="1"/>
+<text x="174" y="250" fill="#111827" text-anchor="middle" font-weight="600">vta_config.json</text>
+<text x="174" y="268" fill="#4b5563" text-anchor="middle" font-size="11.5">1x16_i8w8a32, must match board</text>
+<rect x="44" y="296" width="260" height="52" rx="6" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2"/>
+<text x="174" y="318" fill="#111827" text-anchor="middle" font-weight="600">RPC client</text>
+<text x="174" y="336" fill="#4b5563" text-anchor="middle" font-size="11.5">sends work, collects results</text>
+<rect x="456" y="92" width="260" height="52" rx="6" fill="none" stroke="#6b7280" stroke-width="1"/>
+<text x="586" y="114" fill="#111827" text-anchor="middle" font-weight="600">PYNQ v2.5 image</text>
+<text x="586" y="132" fill="#4b5563" text-anchor="middle" font-size="11.5">Ubuntu 18.04, Python 3.6</text>
+<rect x="456" y="160" width="260" height="52" rx="6" fill="none" stroke="#6b7280" stroke-width="1"/>
+<text x="586" y="182" fill="#111827" text-anchor="middle" font-weight="600">VTA bitstream</text>
+<text x="586" y="200" fill="#4b5563" text-anchor="middle" font-size="11.5">loaded onto the FPGA fabric</text>
+<rect x="456" y="228" width="260" height="52" rx="6" fill="none" stroke="#6b7280" stroke-width="1"/>
+<text x="586" y="250" fill="#111827" text-anchor="middle" font-weight="600">VTA runtime (libvta.so)</text>
+<text x="586" y="268" fill="#4b5563" text-anchor="middle" font-size="11.5">feeds instructions to the hardware</text>
+<rect x="456" y="296" width="260" height="52" rx="6" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2"/>
+<text x="586" y="318" fill="#111827" text-anchor="middle" font-weight="600">TVM RPC server</text>
+<text x="586" y="336" fill="#4b5563" text-anchor="middle" font-size="11.5">listens on port 9091</text>
+<g fill="none" stroke="#6b7280" stroke-width="1.25">
+<path d="M304 314H456" marker-end="url(#a)"/>
+<path d="M456 334H304" marker-end="url(#a)"/>
+</g>
+<text x="380" y="286" fill="#111827" text-anchor="middle" font-size="11.5" font-weight="600">network via router</text>
+<text x="380" y="308" fill="#4b5563" text-anchor="middle" font-size="11">module + data</text>
+<text x="380" y="350" fill="#4b5563" text-anchor="middle" font-size="11">results + time</text>
+<text x="380" y="396" fill="#4b5563" text-anchor="middle" font-size="11.5">The board never compiles anything; it only loads the bitstream and runs what the laptop sends</text>
+</svg>
